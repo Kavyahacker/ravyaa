@@ -1,0 +1,165 @@
+```html id="romantic-period-slides"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+    animation: fade 1s;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+button {
+    margin-top: 30px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh); opacity: 1;}
+    100% {transform: translateY(-10vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active">
+    <h1 id="type1"></h1>
+    <button onclick="nextSlide()">Next 💗</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+    <h1>I know you're not feeling okay today 🥺</h1>
+    <p>Your body is hurting… mood is off… everything feels heavy 💔</p>
+    <button onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+    <h1>But listen to me carefully ❤️</h1>
+    <p>You are the strongest girl I know.</p>
+    <button onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+    <h1>If I was there right now…</h1>
+    <p>I’d hold you, make you comfy, and not let you do anything 🫂</p>
+    <button onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide">
+    <h1>You don’t have to be strong today 💗</h1>
+    <p>You can be soft, cranky, emotional… I’ll still love you the same.</p>
+    <button onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide">
+    <h1>I wish I could take your pain away 🥺</h1>
+    <p>But since I can’t… I’ll stay with you through it ❤️</p>
+    <button onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 7 -->
+<div class="slide">
+    <h1>Now tell me… 😚</h1>
+    <p>Will you let me take care of you today?</p>
+    <button onclick="yes()">Yes 💗</button>
+    <button onclick="no()">No 😤</button>
+</div>
+
+<!-- Slide 8 -->
+<div class="slide" id="finalSlide">
+    <h1>Good girl ❤️</h1>
+    <p>I love you sooo much 🥺💗</p>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+
+function nextSlide() {
+    slides[current].classList.remove("active");
+    current++;
+    slides[current].classList.add("active");
+}
+
+function yes() {
+    slides[current].classList.remove("active");
+    document.getElementById("finalSlide").classList.add("active");
+}
+
+function no() {
+    alert("No option disabled 😤 You are mine, let me take care of you 💗");
+}
+
+// typing effect
+const text = "Hey baby… 💗";
+let i = 0;
+function typing() {
+    if (i < text.length) {
+        document.getElementById("type1").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 80);
+    }
+}
+typing();
+
+// floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
+```
